@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the orbitals, rotational energy levels, and impulsive alignment of molecular nitrogen.">
+  <meta name="theme-color" content="#0a1019">
+  <title>Nitrogen Lab · Molecular Physics</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="physics.js" defer></script>
+  <script src="molecule.js" defer></script>
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Nitrogen Lab home"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>Nitrogen<span class="brand-light"> Lab</span></span></a>
+      <nav aria-label="Lab sections">
+        <a href="#orbitals" aria-current="location">Orbitals</a><a href="#rotation">Rotational states</a><a href="#pump-probe">Pump–probe</a>
+      </nav>
+      <span class="isotope"><span></span> <sup>14</sup>N<sub>2</sub> <span class="isotope-text">/ Ground state</span></span>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow"><span></span> INTERACTIVE MOLECULAR PHYSICS</div>
+        <h1 id="page-title">Nitrogen<span> molecule lab</span></h1>
+        <p>Explore the electronic structure and rotational dynamics of N₂ in a supersonic gas jet.</p>
+      </div>
+      <dl class="intro-stats">
+        <div><dt>Bond length</dt><dd>1.10 <small>Å</small></dd></div>
+        <div><dt>Rotational constant</dt><dd>1.990 <small>cm⁻¹</small></dd></div>
+        <div><dt>Full revival</dt><dd>8.38 <small>ps</small></dd></div>
+      </dl>
+    </section>
+
+    <div class="instrument-grid">
+      <section id="orbitals" class="panel" aria-labelledby="orbitals-title">
+        <header class="panel-head"><div class="panel-heading"><span class="section-icon orbital-icon" aria-hidden="true">◈</span><div><h2 id="orbitals-title">Molecular orbitals</h2><p>Electronic structure of nitrogen</p></div></div><button class="icon-button" id="reset-view" type="button" title="Reset the 3D view" aria-label="Reset the 3D view">↺</button></header>
+        <div class="molecule-stage" id="molecule-stage">
+          <canvas id="molecule-canvas" tabindex="0" aria-label="3D molecular orbital. Use arrow keys to rotate, plus and minus to zoom, or drag with a pointer."></canvas>
+          <div class="view-title"><span class="view-orbital" id="view-orbital">3σ<sub>g</sub></span><span id="view-badge">HOMO</span></div>
+          <canvas id="axes-canvas" class="axes-canvas" width="132" height="132" aria-hidden="true"></canvas>
+          <span class="view-hint">Drag to rotate <b>·</b> Scroll to zoom</span>
+          <div class="phase-key"><span><i class="positive"></i> + phase</span><span><i class="negative"></i> − phase</span></div>
+        </div>
+        <div class="orbital-controls">
+          <div class="control-top"><div class="segmented" role="group" aria-label="Orbital family"><button type="button" data-family="mo" aria-pressed="true">Molecular</button><button type="button" data-family="ao" aria-pressed="false">Atomic</button></div><button class="text-button" id="toggle-mo-diagram" type="button" aria-expanded="false" aria-controls="mo-diagram">MO diagram <span aria-hidden="true">+</span></button></div>
+          <div class="orbital-options" id="orbital-options" role="group" aria-label="Choose an orbital"></div>
+          <div class="orbital-info"><span id="orbital-description">2s–2p mixing raises 3σg above 1πᵤ. NBO analysis at RMPW1PW91/6-311G(2df) gives about 30% 2s character.</span><span id="occupancy" class="occupancy">2 e⁻</span></div>
+          <div id="mo-diagram" class="mo-diagram" hidden></div>
+        </div>
+        <div class="viewer-controls">
+          <label class="switch-label"><input type="checkbox" id="show-orbital" checked><span></span>Orbital surface</label>
+          <label class="switch-label"><input type="checkbox" id="show-bond" checked><span></span><b id="structure-label">Nuclei &amp; bond</b></label>
+          <label class="switch-label"><input type="checkbox" id="auto-rotate"><span></span>Auto-rotate</label>
+        </div>
+      </section>
+
+      <section id="rotation" class="panel" aria-labelledby="rotation-title">
+        <header class="panel-head"><div class="panel-heading"><span class="section-icon rotation-icon" aria-hidden="true">≡</span><div><h2 id="rotation-title">Rotational states</h2><p>Rigid-rotor energy ladder</p></div></div><span class="small-chip">E<sub>J</sub> = hcB̃J(J + 1)</span></header>
+        <div class="rotation-controls">
+          <div class="segmented" role="group" aria-label="Rotational chart"><button type="button" data-rot-view="ladder" aria-pressed="true">Energy ladder</button><button type="button" data-rot-view="population" aria-pressed="false">Populations</button></div>
+          <label class="compact-label" for="j-max">Levels <select id="j-max"><option value="3">J = 0–3</option><option value="5">J = 0–5</option><option value="8">J = 0–8</option></select></label>
+        </div>
+        <div class="rotation-plot" id="rotation-plot"></div>
+        <div class="rotation-bottom">
+          <div class="rot-switch-row"><span id="transition-label">Energy gaps</span><div class="segmented" id="transition-control" role="group" aria-label="Energy gap display"><button type="button" data-transition="2" aria-pressed="true">Raman ΔJ = ±2</button><button type="button" data-transition="1" aria-pressed="false">Level spacing</button></div></div>
+          <div class="state-card"><div><span>Selected level</span><strong id="state-j">J = 1</strong></div><div><span>E<sub>J</sub> / hc</span><strong id="state-energy">3.98 cm⁻¹</strong></div><div><span id="step-label">Gap to J = 3</span><strong id="state-gap">19.90 cm⁻¹</strong></div></div>
+          <p class="rot-note" id="rot-note">The linearly polarized pump couples levels through Raman transitions with ΔJ = ±2 and ΔM = 0.</p>
+        </div>
+      </section>
+    </div>
+
+    <section id="pump-probe" class="panel pump-panel" aria-labelledby="pump-title">
+      <header class="panel-head"><div class="panel-heading"><span class="section-icon pump-icon" aria-hidden="true">∿</span><div><h2 id="pump-title">Pump–probe alignment</h2><p>Follow a rotational wave packet in the gas jet</p></div></div><span class="small-chip">Impulsive rigid-rotor model</span></header>
+      <div class="pump-grid">
+        <div class="trace-block">
+          <div class="trace-heading"><div><h3>Field-free alignment</h3><p>⟨cos²θ⟩ relative to the pump polarization</p></div><output id="alignment-value" aria-label="Alignment at the probe delay">0.333</output></div>
+          <div class="trace" id="trace"></div>
+          <div class="trace-key"><span><i></i> Alignment</span><span><i></i> Isotropic (⅓)</span><span><i></i> Probe delay</span></div>
+          <div class="delay-controls"><button class="icon-button" id="play-delay" type="button" aria-label="Play probe delay" title="Play probe delay">▶</button><div class="slider-field"><label for="delay">Probe delay <output id="delay-value" for="delay">4.00 ps</output></label><input id="delay" type="range" min="0" max="16.77" step="0.01" value="4"></div></div>
+          <div class="delay-presets" role="group" aria-label="Go to a revival"><button type="button" data-delay="0">Pump · 0 ps</button><button type="button" data-delay="0.5">½ revival · 4.19 ps</button><button type="button" data-delay="1">Full revival · 8.38 ps</button></div>
+        </div>
+        <div class="experiment-block">
+          <div class="experiment-heading"><h3>Supersonic jet</h3><span class="small-chip">Setup schematic</span></div>
+          <div class="jet-stage"><canvas id="jet-canvas" aria-label="Schematic of a nitrogen jet expanding from a nozzle and intersecting pump and delayed probe pulses."></canvas><span class="jet-label">N₂ jet</span><span class="beam-label pump-label">Pump</span><span class="beam-label probe-label">Probe</span><span class="beam-label sh-label" id="sh-label" hidden>2ω</span></div>
+          <div class="experiment-inputs">
+            <div class="slider-field"><label for="temperature">Rotational temperature <output id="temperature-value" for="temperature">12 K</output></label><input id="temperature" type="range" min="2" max="300" step="1" value="12"><div class="delay-presets" role="group" aria-label="Temperature presets"><button type="button" data-temp="12" aria-pressed="true">Cold jet · 12 K</button><button type="button" data-temp="300" aria-pressed="false">Room temp · 300 K</button></div></div>
+            <div class="slider-field">
+              <label for="kick">Pump kick strength <output id="kick-value" for="kick">P = 3.0</output></label>
+              <input id="kick" type="range" min="0" max="6" step="0.1" value="3" aria-describedby="intensity-estimate">
+              <div class="intensity-estimate" id="intensity-estimate"><span>Peak intensity estimate · 60 fs FWHM</span><output id="intensity-value" for="kick"></output></div>
+            </div>
+          </div>
+          <div class="shg-card"><div class="shg-head"><h3>Second-harmonic generation</h3><label class="switch-label"><input type="checkbox" id="bias"><span></span>DC field</label></div><p id="shg-note">Aligned N₂ retains inversion symmetry, so bulk electric-dipole SHG is forbidden (χ⁽²⁾ = 0).</p><div class="shg-status" id="shg-status" role="status">2ω absent · bulk electric-dipole model</div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources">
+      <details><summary>Model assumptions and sources</summary>
+        <p>The orbital surfaces are qualitative linear combinations of model atomic orbitals, with color showing wavefunction sign. The 3σg 2s fraction depends on the basis and population analysis. Newcastle’s natural bond orbital (NBO) analysis at RMPW1PW91/6-311G(2df) gives about 30%. The project’s Hartree–Fock estimates are about 30% with cc-pVDZ and 25% with STO-3G.</p>
+        <p>The trace propagates a thermal mixture of rigid rotors after an instantaneous, linearly polarized kick exp(iP cos²θ), using B̃₀ = 1.98959 cm⁻¹. The pre-pump Boltzmann distributions are normalized separately to ⅔ for even-J ortho-¹⁴N₂ and ⅓ for odd-J para-¹⁴N₂. The model assumes the source’s 2:1 ratio is retained during the jet expansion. The 12 K preset is illustrative.</p>
+        <p>The peak intensity estimate assumes a Gaussian pulse with a 60 fs intensity FWHM and uses Δα/(4πε₀) = 0.71 Å³, rounded from LeBlanc’s 1064 nm measurement (2008). For comparison, Reichert et al. (2015) cite Bridge and Buckingham’s value of about 0.69 Å³. The trace uses the integrated kick strength and neglects finite pulse duration, centrifugal distortion and collisional decoherence.</p>
+        <p>The DC field toggle illustrates electric-field-induced SHG, with P(2ω) proportional to χ⁽³⁾ E<sub>DC</sub> E<sub>ω</sub>². Signal strength and phase matching depend on the apparatus.</p>
+        <ul>
+          <li>P. Baltzer et al. (1992), N₂ photoelectron spectra supporting the orbital energy ordering. <a href="https://journals.aps.org/pra/abstract/10.1103/PhysRevA.46.315"><cite>Phys. Rev. A</cite> 46, 315–317 (outer-valence X and B states)</a> and <a href="https://journals.aps.org/pra/abstract/10.1103/PhysRevA.46.5545"><cite>Phys. Rev. A</cite> 46, 5545–5553 (valence ionization energies)</a>.</li>
+          <li>K. P. Huber and G. Herzberg (1979), <cite>Molecular Spectra and Molecular Structure IV. Constants of Diatomic Molecules</cite>, Van Nostrand Reinhold. <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&amp;Mask=1000">¹⁴N₂ constants via the NIST Chemistry WebBook</a>.</li>
+          <li>K. F. Lee (2006), PhD thesis, McMaster University. Ground-vibrational-state B̃₀ and revival period. <a href="https://www.attoscience.ca/theses/LeeThesis2006.pdf#page=24"><cite>Controlling Molecular Alignment</cite></a>.</li>
+          <li>D. A. Long (2002), <cite>The Raman Effect</cite>, ch. 6, pp. 153–219, Wiley. Rotational Raman selection rules. <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/0470845767.ch6">Rotational and Vibration–Rotation Raman Scattering</a>.</li>
+          <li>J. Clark-Brown, S. N. Yurchenko and J. Tennyson (2026), <cite>Mon. Not. R. Astron. Soc.</cite> 552, stag1791. Quadrupole spectroscopy and nuclear-spin weights. <a href="https://doi.org/10.1093/mnras/stag1791">ExoMol line lists – LXXI. The rovibrational quadrupole spectrum of N₂</a>.</li>
+          <li>N. Owschimikow et al. (2010), <cite>J. Chem. Phys.</cite> 133, 044311. <a href="https://doi.org/10.1063/1.3464487">Cross sections for rotational decoherence of perturbed nitrogen measured via decay of laser-induced alignment</a>.</li>
+          <li>M. Bitter and V. Milner (2016), <cite>Phys. Rev. Lett.</cite> 117, 144104. Definition of kick strength. <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.117.144104">Experimental Observation of Dynamical Localization in Laser-Kicked Molecular Rotors</a>.</li>
+          <li>Z.-F. Sun et al. (2023), <cite>Phys. Chem. Chem. Phys.</cite> 25, 17828–17839. Retained 2:1 ortho-to-para ratio after expansion. <a href="https://pubs.rsc.org/en/content/articlelanding/2023/cp/d3cp02229c">Imaging rotational energy transfer: comparative stereodynamics in CO + N₂ and CO + CO inelastic scattering</a>.</li>
+          <li>A. A. Ilyukhin, R. L. Pykhov, V. V. Smirnov and G. Marowsky (1990), <cite>Appl. Phys. B</cite> 51, 192–196. <a href="https://pure.mpg.de/pubman/item/item_602920_3/component/file_2357767/602920.pdf">Rotational Temperature Behaviour in Supersonic Jet Expansions of Molecular Nitrogen</a>.</li>
+          <li>B. P. LeBlanc (2008), <cite>Rev. Sci. Instrum.</cite> 79, 10E737. Figure 4 gives the 1064 nm anisotropy estimate, reported as ≈0.71 Å³ by C. Liu et al. (2014). <a href="https://nstx.pppl.gov/DragNDrop/Publications_Presentations/Publications/2008%20Papers/2008_locked/LeBlanc_RSI.pdf#page=3">LeBlanc, Thomson scattering density calibration</a> and <a href="https://www.jspf.or.jp/PFR/PDF/pfr2014_09-1402042.pdf#page=3">Liu et al., <cite>Plasma Fusion Res.</cite> 9, 1402042</a>.</li>
+          <li>N. J. Bridge and A. D. Buckingham (1966), <cite>Proc. R. Soc. Lond. A</cite> 295, 334–349. <a href="https://www.jstor.org/stable/2415423">The Polarization of Laser Light Scattered by Gases</a>. The N₂ anisotropy is quoted by M. Reichert et al. (2015) in <a href="https://doi.org/10.1364/OE.23.022224"><cite>Opt. Express</cite> 23, 22224–22237, Table 1</a>.</li>
+          <li>A. Dogariu, B. M. Goldberg, S. O’Byrne and R. B. Miles (2017), <cite>Phys. Rev. Applied</cite> 7, 024024. Electric-field-induced SHG. <a href="https://doi.org/10.1103/PhysRevApplied.7.024024">Species-Independent Femtosecond Localized Electric Field Measurement</a>.</li>
+        </ul>
+        <p>Orbital visualizations and analysis. <a href="https://www.chemtube3d.com/orbitalsnitrogen/">ChemTube3D</a> (<a href="https://www.chemtube3d.com/molecular-orbitals-in-nitrogen-c3/">alternate page</a>) and <a href="https://teaching.ncl.ac.uk/chemmodels/teaching/orbitals/n2mo/n2.php?basis=MO&amp;explain=off">Newcastle University’s N₂ orbital coefficients</a>.</p>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>
