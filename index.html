@@ -16,7 +16,7 @@
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="Nitrogen Lab home"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>Nitrogen<span class="brand-light"> Lab</span></span></a>
       <nav aria-label="Lab sections">
-        <a href="#orbitals" aria-current="location">Orbitals</a><a href="#rotation">Rotational states</a><a href="#pump-probe">Pump–probe</a>
+        <a href="#orbitals" aria-current="location">Orbitals</a><a href="#rotation">Rotational states</a><a href="#interaction">Interaction</a><a href="#pump-probe">Pump–probe</a>
       </nav>
       <span class="isotope"><span></span> <sup>14</sup>N<sub>2</sub> <span class="isotope-text">/ Ground state</span></span>
     </div>
@@ -74,6 +74,46 @@
       </section>
     </div>
 
+    <section id="interaction" class="panel interaction-panel" aria-labelledby="interaction-title">
+      <header class="panel-head"><div class="panel-heading"><span class="section-icon interaction-icon" aria-hidden="true">θ</span><div><h2 id="interaction-title">Laser–molecule interaction</h2><p>Induced-dipole energy of N₂ in a linearly polarised field</p></div></div><span class="small-chip">U(θ) = −¼E₀²(Δα cos²θ + α<sub>⊥</sub>)</span></header>
+      <div class="interaction-grid">
+        <div class="u-block">
+          <div class="trace-heading"><div><h3>Angle-dependent interaction energy</h3><p>θ is the angle between the molecular axis and the polarisation</p></div><output id="u-depth" class="u-depth" aria-label="Well depth">ΔU = 0 cm⁻¹</output></div>
+          <div class="u-plot" id="u-plot"></div>
+          <p class="u-note" id="u-note"></p>
+        </div>
+        <div class="pol-block">
+          <h3>Anisotropic polarisability</h3>
+          <p>The field induces a larger dipole along the bond than across it, so the energy is lowest when the axis lies along E.</p>
+          <svg class="pol-figure" viewBox="0 0 340 262" role="img" aria-labelledby="pol-figure-title">
+            <title id="pol-figure-title">Schematic: the electron cloud of N₂ is distorted more by a field parallel to the bond than by a field perpendicular to it.</title>
+            <defs><marker id="e-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="pol-tip" d="M0 0L8 4L0 8Z"/></marker></defs>
+            <text class="pol-title" x="12" y="20">E ∥ molecular axis</text>
+            <ellipse class="pol-ref" cx="135" cy="66" rx="70" ry="32"/>
+            <ellipse class="pol-cloud" cx="135" cy="66" rx="90" ry="28"/>
+            <path class="pol-bond" d="M117 61H153M117 66H153M117 71H153"/>
+            <circle class="pol-atom" cx="117" cy="66" r="8"/><circle class="pol-atom" cx="153" cy="66" r="8"/>
+            <line class="pol-field" x1="82" y1="114" x2="190" y2="114" marker-end="url(#e-tip)"/>
+            <text class="pol-label" x="198" y="119">E</text>
+            <text class="pol-math" x="332" y="40" text-anchor="end">μ = α∥E</text>
+            <text class="pol-math" x="332" y="58" text-anchor="end">α∥ ≈ 2.21 Å³</text>
+            <text class="pol-title" x="12" y="150">E ⊥ molecular axis</text>
+            <ellipse class="pol-ref" cx="135" cy="204" rx="70" ry="32"/>
+            <ellipse class="pol-cloud" cx="135" cy="204" rx="71" ry="43"/>
+            <path class="pol-bond" d="M117 199H153M117 204H153M117 209H153"/>
+            <circle class="pol-atom" cx="117" cy="204" r="8"/><circle class="pol-atom" cx="153" cy="204" r="8"/>
+            <line class="pol-field" x1="40" y1="246" x2="40" y2="170" marker-end="url(#e-tip)"/>
+            <text class="pol-label" x="50" y="176">E</text>
+            <text class="pol-math" x="332" y="198" text-anchor="end">μ = α⊥E</text>
+            <text class="pol-math" x="332" y="216" text-anchor="end">α⊥ ≈ 1.50 Å³</text>
+          </svg>
+          <div class="pol-key"><span><i class="cloud"></i> Distorted in the field</span><span><i class="ref"></i> No field</span></div>
+          <p class="pol-caption">Schematic outlines, not calculated electron densities.<br>Δα = α∥ − α⊥ ≈ 0.71 Å³</p>
+        </div>
+      </div>
+      <div class="viewer-controls"><label class="switch-label"><input type="checkbox" id="figure-light"><span></span>White background for figures</label><span class="u-link">Peak intensity follows the pump kick slider in Pump–probe alignment</span></div>
+    </section>
+
     <section id="pump-probe" class="panel pump-panel" aria-labelledby="pump-title">
       <header class="panel-head"><div class="panel-heading"><span class="section-icon pump-icon" aria-hidden="true">∿</span><div><h2 id="pump-title">Pump–probe alignment</h2><p>Follow a rotational wave packet in the gas jet</p></div></div><span class="small-chip">Impulsive rigid-rotor model</span></header>
       <div class="pump-grid">
@@ -105,6 +145,7 @@
         <p>The orbital surfaces are qualitative linear combinations of model atomic orbitals, with color showing wavefunction sign. The 3σg 2s fraction depends on the basis and population analysis. Newcastle’s natural bond orbital (NBO) analysis at RMPW1PW91/6-311G(2df) gives about 30%. The project’s Hartree–Fock estimates are about 30% with cc-pVDZ and 25% with STO-3G.</p>
         <p>The trace propagates a thermal mixture of rigid rotors after an instantaneous, linearly polarized kick exp(iP cos²θ), using B̃₀ = 1.98959 cm⁻¹. The pre-pump Boltzmann distributions are normalized separately to ⅔ for even-J ortho-¹⁴N₂ and ⅓ for odd-J para-¹⁴N₂. The model assumes the source’s 2:1 ratio is retained during the jet expansion. The 12 K preset is illustrative.</p>
         <p>The peak intensity estimate assumes a Gaussian pulse with a 60 fs intensity FWHM and uses Δα/(4πε₀) = 0.71 Å³, rounded from LeBlanc’s 1064 nm measurement (2008). For comparison, Reichert et al. (2015) cite Bridge and Buckingham’s value of about 0.69 Å³. The trace uses the integrated kick strength and neglects finite pulse duration, centrifugal distortion and collisional decoherence.</p>
+        <p>The interaction panel plots U(θ) = −¼E₀²(Δα cos²θ + α⊥) (Stapelfeldt and Seideman 2003), with E₀² = 2I/(cε₀), at the same peak intensity as the pump kick estimate. It uses Δα = 0.71 Å³ and α⊥ = ᾱ − Δα/3 ≈ 1.50 Å³, taking the static mean ᾱ = 11.736 a.u. ≈ 1.74 Å³ from Egan and Yang’s refractivity measurements, as quoted by the first-principles nitrogen study below. Dispersion between the static limit and 1 µm changes ᾱ by about 0.5%. Only the θ-dependent part, Δα, aligns the molecules. The constant α⊥ term shifts every orientation equally.</p>
         <p>The DC field toggle illustrates electric-field-induced SHG, with P(2ω) proportional to χ⁽³⁾ E<sub>DC</sub> E<sub>ω</sub>². Signal strength and phase matching depend on the apparatus.</p>
         <ul>
           <li>P. Baltzer et al. (1992), N₂ photoelectron spectra supporting the orbital energy ordering. <a href="https://journals.aps.org/pra/abstract/10.1103/PhysRevA.46.315"><cite>Phys. Rev. A</cite> 46, 315–317 (outer-valence X and B states)</a> and <a href="https://journals.aps.org/pra/abstract/10.1103/PhysRevA.46.5545"><cite>Phys. Rev. A</cite> 46, 5545–5553 (valence ionization energies)</a>.</li>
@@ -118,6 +159,8 @@
           <li>A. A. Ilyukhin, R. L. Pykhov, V. V. Smirnov and G. Marowsky (1990), <cite>Appl. Phys. B</cite> 51, 192–196. <a href="https://pure.mpg.de/pubman/item/item_602920_3/component/file_2357767/602920.pdf">Rotational Temperature Behaviour in Supersonic Jet Expansions of Molecular Nitrogen</a>.</li>
           <li>B. P. LeBlanc (2008), <cite>Rev. Sci. Instrum.</cite> 79, 10E737. Figure 4 gives the 1064 nm anisotropy estimate, reported as ≈0.71 Å³ by C. Liu et al. (2014). <a href="https://nstx.pppl.gov/DragNDrop/Publications_Presentations/Publications/2008%20Papers/2008_locked/LeBlanc_RSI.pdf#page=3">LeBlanc, Thomson scattering density calibration</a> and <a href="https://www.jspf.or.jp/PFR/PDF/pfr2014_09-1402042.pdf#page=3">Liu et al., <cite>Plasma Fusion Res.</cite> 9, 1402042</a>.</li>
           <li>N. J. Bridge and A. D. Buckingham (1966), <cite>Proc. R. Soc. Lond. A</cite> 295, 334–349. <a href="https://www.jstor.org/stable/2415423">The Polarization of Laser Light Scattered by Gases</a>. The N₂ anisotropy is quoted by M. Reichert et al. (2015) in <a href="https://doi.org/10.1364/OE.23.022224"><cite>Opt. Express</cite> 23, 22224–22237, Table 1</a>.</li>
+          <li>H. Stapelfeldt and T. Seideman (2003), <cite>Rev. Mod. Phys.</cite> 75, 543–557. Induced-dipole alignment potential. <a href="https://doi.org/10.1103/RevModPhys.75.543">Colloquium: Aligning molecules with strong laser pulses</a>.</li>
+          <li>Determination of fundamental properties of nitrogen from first principles. III. Temperature and frequency dependence of the molecular polarizability and magnetic susceptibility (2026). Quotes Egan and Yang’s N₂ refractivity results. <a href="https://arxiv.org/abs/2607.21261">arXiv:2607.21261</a>.</li>
           <li>A. Dogariu, B. M. Goldberg, S. O’Byrne and R. B. Miles (2017), <cite>Phys. Rev. Applied</cite> 7, 024024. Electric-field-induced SHG. <a href="https://doi.org/10.1103/PhysRevApplied.7.024024">Species-Independent Femtosecond Localized Electric Field Measurement</a>.</li>
         </ul>
         <p>Orbital visualizations and analysis. <a href="https://www.chemtube3d.com/orbitalsnitrogen/">ChemTube3D</a> (<a href="https://www.chemtube3d.com/molecular-orbitals-in-nitrogen-c3/">alternate page</a>) and <a href="https://teaching.ncl.ac.uk/chemmodels/teaching/orbitals/n2mo/n2.php?basis=MO&amp;explain=off">Newcastle University’s N₂ orbital coefficients</a>.</p>

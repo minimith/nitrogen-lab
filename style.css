@@ -187,6 +187,46 @@ input[type=range] { width: 100%; min-width: 0; margin: 0; height: 20px; cursor: 
 .sources p { margin-top: 9px; max-width: 740px; }
 .sources a { color: #a0e7da; text-decoration: underline; text-underline-offset: 3px; }
 .sources li { margin: 4px 0; }
+.interaction-panel { margin-top: 20px; --fig-bg: var(--surface); --fig-line: #273a50; --fig-grid: #233146; --fig-text: #9dafc6; --fig-ink: #dfe8f4; --fig-curve: #72e7d2; --fig-accent: #b9a9ff; --fig-atom: #8fbfff; --cloud: #ae9aff; --cloud-fill: #ae9aff2e; --fig-field: #66e3cc; }
+.interaction-icon { font-style: italic; }
+.interaction-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); border-top: 1px solid var(--soft-line); }
+.u-block, .pol-block { min-width: 0; padding: 18px; }
+.pol-block { border-left: 1px solid var(--soft-line); display: flex; flex-direction: column; gap: 8px; }
+.pol-block > p { color: var(--muted); font-size: .84rem; }
+.u-depth { color: var(--teal); background: #132e34; border: 1px solid #2d5a59; border-radius: 7px; padding: 5px 10px; font: 600 1.05rem var(--mono); white-space: nowrap; }
+.u-plot { height: 300px; border: 1px solid var(--fig-line); border-radius: 9px; background: var(--fig-bg); }
+.u-plot svg { display: block; width: 100%; height: 100%; }
+.u-plot .plot-grid { stroke: var(--fig-grid); }
+.u-plot .plot-small { fill: var(--fig-text); }
+.u-curve { fill: none; stroke: var(--fig-curve); stroke-width: 2.4; stroke-linejoin: round; }
+.u-fill { fill: var(--fig-curve); opacity: .1; }
+.u-guide { stroke: var(--fig-text); stroke-dasharray: 4 4; opacity: .7; }
+.u-arrow { stroke: var(--fig-accent); stroke-width: 1.5; }
+.u-arrow-tip { fill: var(--fig-accent); }
+.u-point { fill: var(--fig-curve); stroke: var(--fig-bg); stroke-width: 2; }
+.u-max { fill: var(--fig-accent); stroke: var(--fig-bg); stroke-width: 2; }
+.u-label { fill: var(--fig-ink); font: 600 12.5px var(--mono); }
+.u-depth-label { fill: var(--fig-accent); font: 600 12.5px var(--mono); }
+.u-note { margin-top: 10px; color: var(--muted); font-size: .81rem; line-height: 1.4; }
+.pol-figure { width: 100%; height: auto; border: 1px solid var(--fig-line); border-radius: 9px; background: var(--fig-bg); }
+.pol-title { fill: var(--fig-ink); font: 600 13px Inter, 'Segoe UI', system-ui, sans-serif; }
+.pol-math { fill: var(--fig-text); font: 12.5px var(--mono); }
+.pol-label { fill: var(--fig-field); font: italic 600 15px Inter, 'Segoe UI', system-ui, sans-serif; }
+.pol-ref { fill: none; stroke: var(--fig-text); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .8; }
+.pol-cloud { fill: var(--cloud-fill); stroke: var(--cloud); stroke-width: 1.8; }
+.pol-bond { stroke: var(--fig-atom); stroke-width: 1.4; }
+.pol-atom { fill: var(--fig-atom); }
+.pol-field { stroke: var(--fig-field); stroke-width: 2.2; }
+.pol-tip { fill: var(--fig-field); }
+.pol-key { display: flex; gap: 15px; flex-wrap: wrap; }
+.pol-key span { color: #bac8db; font-size: .73rem; display: flex; gap: 6px; align-items: center; }
+.pol-key i { width: 16px; height: 9px; border-radius: 50%; border: 1.6px solid var(--cloud); background: var(--cloud-fill); }
+.pol-key i.ref { border: 1.2px dashed var(--fig-text); background: none; }
+.pol-caption { color: var(--muted); font-size: .76rem; }
+.u-link { color: var(--muted); font-size: .8rem; }
+.interaction-panel.figure-light { --fig-bg: #ffffff; --fig-line: #d5dce5; --fig-grid: #e6eaf0; --fig-text: #5a6878; --fig-ink: #17212d; --fig-curve: #0b7d6e; --fig-accent: #5b45c4; --fig-atom: #2f5f9e; --cloud: #5b45c4; --cloud-fill: #5b45c41f; --fig-field: #0b7d6e; }
+@media (max-width: 800px) { .interaction-grid { grid-template-columns: minmax(0, 1fr); } .pol-block { border-left: 0; border-top: 1px solid var(--soft-line); } }
+@media (max-width: 540px) { .u-block, .pol-block { padding-inline: 10px; } .u-plot { height: 250px; } .interaction-panel .panel-head .small-chip { display: none; } }
 @media (max-width: 1050px) { .shell { width: calc(100% - 48px); } .intro { align-items: start; flex-direction: column; gap: 19px; } .intro-stats > div:first-child { border: 0; padding-left: 0; } .small-chip { font-size: .7rem; } .instrument-grid, .pump-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .phase-key { gap: 6px; } .view-hint { font-size: .7rem; } .state-card strong { font-size: .74rem; } }
 @media (max-width: 800px) { .instrument-grid, .pump-grid { grid-template-columns: minmax(0, 1fr); } .experiment-block { border-left: 0; border-top: 1px solid var(--soft-line); } .molecule-stage { height: 320px; } .state-card strong { font-size: .84rem; } .rotation-plot { height: 275px; } }
 @media (max-width: 540px) { .shell { width: calc(100% - 24px); } .header-inner { flex-wrap: wrap; gap: 0; height: auto; padding-top: 9px; } nav { order: 3; width: 100%; height: 41px; gap: 23px; } nav a { font-size: .83rem; } .intro { padding: 26px 0 22px; } h1 { font-size: 2.45rem; } .intro-stats dt { font-size: .69rem; } .intro-stats dd { font-size: 1.05rem; } .panel-head { min-height: 69px; padding: 12px; } .panel h2 { font-size: 1.05rem; } .panel-head p { font-size: .77rem; } .panel-heading { gap: 8px; } .section-icon { flex-basis: 31px; height: 31px; } .panel-head .small-chip { font-size: .65rem; padding: 4px 5px; } .molecule-stage { margin: 0 10px; height: 260px; } .view-hint { bottom: 33px; left: auto; right: 10px; transform: none; } .orbital-controls, .viewer-controls, .rotation-bottom, .trace-block, .experiment-block { padding-inline: 10px; } .rotation-controls { padding-inline: 10px; } .rotation-plot { margin-inline: 10px; height: 230px; } .segmented button { padding-inline: 7px; font-size: .77rem; } .state-card strong { font-size: .75rem; } .trace { height: 195px; } .sources { flex-wrap: wrap; } }

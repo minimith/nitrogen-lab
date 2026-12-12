@@ -1,7 +1,7 @@
 'use strict';
 
 const $ = id => document.getElementById(id);
-const { energy, gap, revival, maxDelay, populations, alignmentModel, peakPumpIntensity } = LabPhysics;
+const { energy, gap, revival, maxDelay, populations, alignmentModel, peakPumpIntensity, interaction } = LabPhysics;
 const { orbitals, levels, createViewer, fitCanvas } = Molecule;
 const viewer = createViewer($('molecule-canvas'), $('axes-canvas'));
 let family = 'mo';
@@ -286,6 +286,64 @@ function renderPumpStrength(value) {
   const intensity = peakPumpIntensity(value);
   const [mantissa, exponent] = intensity.toExponential(1).split('e');
   $('intensity-value').innerHTML = intensity === 0 ? '0 W/cm²' : `≈ ${mantissa} × 10<sup>${Number(exponent)}</sup> W/cm²`;
+  if (typeof renderInteraction === 'function' && $('u-plot')) renderInteraction();
+}
+
+function niceStep(raw) {
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const m = raw / power;
+  return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * power;
+}
+
+function renderInteraction() {
+  const element = $('u-plot');
+  const [width, height] = plotSize(element);
+  const intensity = peakPumpIntensity(Number($('kick').value));
+  const u = interaction(intensity);
+  const depth = u.depth;
+  const span = depth || 1;
+  const lo = depth ? u.parallel - .24 * span : -1;
+  const hi = depth ? u.perpendicular + .3 * span : 1;
+  const start = width < 400 ? 52 : 62;
+  const end = width - 18;
+  const top = 32;
+  const bottom = height - 32;
+  const x = deg => start + (end - start) * deg / 180;
+  const y = value => bottom - (value - lo) * (bottom - top) / (hi - lo);
+  const step = niceStep((hi - lo) / 4);
+  const ticks = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) ticks.push(v);
+  const fmt = v => (Math.abs(v) < 1e-9 ? 0 : v).toLocaleString('en-GB', { maximumFractionDigits: step < 1 ? 2 : 0 }).replace('-', '−');
+  const horizontal = ticks.map(v => `<line class="plot-grid" x1="${start}" x2="${end}" y1="${y(v)}" y2="${y(v)}"/><text class="plot-small" x="${start - 7}" y="${y(v)}" text-anchor="end" dominant-baseline="middle">${fmt(v)}</text>`).join('');
+  const vertical = [0, 45, 90, 135, 180].map(d => `<line class="plot-grid" x1="${x(d)}" x2="${x(d)}" y1="${top}" y2="${bottom}"/><text class="plot-small" x="${x(d)}" y="${height - 12}" text-anchor="middle">${d}°</text>`).join('');
+  const points = Array.from({ length: 181 }, (_, d) => `${x(d).toFixed(2)} ${y(u.at(d * Math.PI / 180)).toFixed(2)}`);
+  const curve = `M${points.join(' L')}`;
+  const narrow = width < 480;
+  let marks = '';
+  if (depth) {
+    const minY = y(u.parallel);
+    const maxY = y(u.perpendicular);
+    const ax = x(90);
+    const labelX = ax + 10;
+    const depthText = narrow
+      ? `<text class="u-depth-label" x="${labelX}" y="${minY - 14}">ΔU = ${fmt(Math.round(depth))} cm⁻¹</text>`
+      : `<text class="u-depth-label" x="${labelX}" y="${(minY + maxY) / 2 - 8}">ΔU = ¼ΔαE₀²</text><text class="u-depth-label" x="${labelX}" y="${(minY + maxY) / 2 + 9}">${fmt(Math.round(depth))} cm⁻¹</text>`;
+    marks = `<line class="u-guide" x1="${x(0)}" x2="${x(180)}" y1="${minY}" y2="${minY}"/>`
+      + `<line class="u-guide" x1="${x(56)}" x2="${x(124)}" y1="${maxY}" y2="${maxY}"/>`
+      + `<line class="u-arrow" x1="${ax}" x2="${ax}" y1="${maxY + 7}" y2="${minY - 7}"/>`
+      + `<path class="u-arrow-tip" d="M${ax - 4} ${maxY + 9}L${ax} ${maxY + 2}L${ax + 4} ${maxY + 9}Z"/><path class="u-arrow-tip" d="M${ax - 4} ${minY - 9}L${ax} ${minY - 2}L${ax + 4} ${minY - 9}Z"/>`
+      + depthText
+      + `<circle class="u-point" cx="${x(0)}" cy="${minY}" r="5"/><circle class="u-point" cx="${x(180)}" cy="${minY}" r="5"/><circle class="u-max" cx="${ax}" cy="${maxY}" r="4.5"/>`
+      + `<text class="u-label" x="${x(0) + 4}" y="${minY + 19}">${narrow ? '' : 'minimum · '}θ = 0°</text><text class="u-label" x="${x(180) - 4}" y="${minY + 19}" text-anchor="end">θ = 180°${narrow ? '' : ' · minimum'}</text>`
+      + `<text class="u-label" x="${ax}" y="${maxY - 11}" text-anchor="middle">${narrow ? '' : 'maximum · '}θ = 90°</text>`;
+  }
+  element.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Interaction energy of N2 versus angle between molecular axis and laser polarisation, with minima at 0 and 180 degrees"><text class="plot-small" x="${start - 40 > 4 ? start - 40 : 4}" y="19">U(θ) / hc  (cm⁻¹)</text><text class="plot-small" x="${end}" y="19" text-anchor="end">${narrow ? 'θ' : 'Angle θ between axis and E'}</text>${horizontal}${vertical}<path class="u-fill" d="${curve} L${x(180)} ${bottom} L${x(0)} ${bottom}Z"/><path class="u-curve" d="${curve}"/>${marks}</svg>`;
+  $('u-depth').textContent = `ΔU = ${fmt(Math.round(depth))} cm⁻¹`;
+  const [mantissa, exponent] = intensity.toExponential(1).split('e');
+  const kT = .6950348 * temperature;
+  $('u-note').innerHTML = depth
+    ? `Peak intensity ≈ ${mantissa} × 10<sup>${Number(exponent)}</sup> W/cm². The aligning well depth is ΔU ≈ ${fmt(Math.round(depth))} cm⁻¹, about ${Math.round(depth / kT).toLocaleString('en-GB')} k<sub>B</sub>T at ${temperature} K. The constant α<sub>⊥</sub> term (${fmt(Math.round(u.perpendicular))} cm⁻¹) shifts all orientations equally.`
+    : 'With no pump field there is no interaction, and all orientations have the same energy.';
 }
 
 function updateModel() {
@@ -300,6 +358,7 @@ function updateModel() {
       temperature = newTemperature;
       thermal = populations(temperature);
       if (chart === 'population') renderRotation();
+      renderInteraction();
     }
     strength = newStrength;
     alignment = alignmentModel(thermal, strength);
@@ -369,6 +428,8 @@ function renderJet() {
   ctx.restore();
 }
 
+$('figure-light').addEventListener('change', event => $('interaction').classList.toggle('figure-light', event.target.checked));
+
 $('bias').addEventListener('change', event => {
   const enabled = event.target.checked;
   $('sh-label').hidden = !enabled;
@@ -399,6 +460,7 @@ const redraw = new ResizeObserver(entries => {
     if (target.id === 'rotation-plot') renderRotation();
     if (target.id === 'trace') renderTrace();
     if (target.id === 'jet-canvas') renderJet();
+    if (target.id === 'u-plot') renderInteraction();
   }
 });
-['rotation-plot', 'trace', 'jet-canvas'].forEach(id => redraw.observe($(id)));
+['rotation-plot', 'trace', 'jet-canvas', 'u-plot'].forEach(id => redraw.observe($(id)));

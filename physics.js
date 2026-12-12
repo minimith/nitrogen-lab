@@ -16,6 +16,24 @@ const LabPhysics = (() => {
   // P = (2π Δα_volume / ħc) ∫ I(t) dt. Convert the resulting W/m² to W/cm².
   const peakPumpIntensity = strength => strength * hbar * lightMetersPerSecond / (2 * Math.PI * anisotropyVolumeM3 * gaussianIntegralSeconds) / 1e4;
 
+  // Induced-dipole interaction U(θ) = −¼E₀²(Δα cos²θ + α⊥), with E₀² = 2I/(cε₀) and α = 4πε₀α_volume.
+  // This reduces to U = −2πIα_volume/c. Mean static polarizability 1.74 Å³ (11.736 a.u., Egan & Yang refractivity).
+  const meanPolarizabilityA3 = 1.74;
+  const anisotropyA3 = anisotropyVolumeM3 * 1e30;
+  const perpendicularA3 = meanPolarizabilityA3 - anisotropyA3 / 3;
+  const parallelA3 = perpendicularA3 + anisotropyA3;
+  const joulesPerWavenumber = 6.62607015e-34 * lightMetersPerSecond * 100;
+  function interaction(intensityWcm2) {
+    const scale = 2 * Math.PI * intensityWcm2 * 1e4 * 1e-30 / lightMetersPerSecond / joulesPerWavenumber;
+    return {
+      parallel: -scale * parallelA3,
+      perpendicular: -scale * perpendicularA3,
+      depth: scale * anisotropyA3,
+      at: theta => -scale * (anisotropyA3 * Math.cos(theta) ** 2 + perpendicularA3),
+    };
+  }
+  const polarizability = { mean: meanPolarizabilityA3, anisotropy: anisotropyA3, perpendicular: perpendicularA3, parallel: parallelA3 };
+
   function populations(temperature) {
     const spinFractions = [2 / 3, 1 / 3];
     const partitions = [0, 0];
@@ -112,5 +130,5 @@ const LabPhysics = (() => {
     };
   }
 
-  return { B, revival, maxDelay, energy, gap, populations, alignmentModel, peakPumpIntensity };
+  return { B, revival, maxDelay, energy, gap, populations, alignmentModel, peakPumpIntensity, interaction, polarizability };
 })();
